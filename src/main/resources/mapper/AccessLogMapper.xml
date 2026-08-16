@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whh.springbootclickhouse.mapper.AccessLogMapper">
+
+    <resultMap id="AccessLogResultMap" type="com.whh.springbootclickhouse.model.AccessLog">
+        <id property="logId" column="log_id"/>
+        <result property="traceId" column="trace_id"/>
+        <result property="serviceName" column="service_name"/>
+        <result property="env" column="env"/>
+        <result property="logLevel" column="log_level"/>
+        <result property="userId" column="user_id"/>
+        <result property="tenantId" column="tenant_id"/>
+        <result property="ipAddress" column="ip_address"/>
+        <result property="requestMethod" column="request_method"/>
+        <result property="requestUri" column="request_uri"/>
+        <result property="statusCode" column="status_code"/>
+        <result property="durationMs" column="duration_ms"/>
+        <result property="bytesSent" column="bytes_sent"/>
+        <result property="tags" column="tags" typeHandler="com.whh.springbootclickhouse.config.ClickHouseArrayTypeHandler"/>
+        <result property="extraJson" column="extra_json"/>
+        <result property="eventTime" column="event_time"/>
+    </resultMap>
+
+    <!-- 清空明细表 -->
+    <update id="truncateAccessLog">
+        TRUNCATE TABLE IF EXISTS app_log.access_log
+    </update>
+
+    <!-- 清空物化视图聚合表 -->
+    <update id="truncateHourlyStats">
+        TRUNCATE TABLE IF EXISTS app_log.service_hourly_stats
+    </update>
+
+    <!-- 查询最新日志 -->
+    <select id="selectLatestLogs" resultMap="AccessLogResultMap">
+        SELECT
+            log_id,
+            trace_id,
+            service_name,
+            env,
+            log_level,
+            user_id,
+            tenant_id,
+            ip_address,
+            request_method,
+            request_uri,
+            status_code,
+            duration_ms,
+            bytes_sent,
+            tags,
+            extra_json,
+            event_time
+        FROM app_log.access_log
+        ORDER BY event_time DESC
+        LIMIT #{limit}
+    </select>
+
+</mapper>

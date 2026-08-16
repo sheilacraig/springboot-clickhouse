@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: springboot-clickhouse
+  datasource:
+    # ClickHouse 官方 JDBC URL (HTTP 端口 8123，数据库 app_log)
+    url: jdbc:clickhouse://192.168.100.10:8123/app_log?clickhouse_setting_enable_http_compression=0&socket_timeout=60000&connection_timeout=10000
+    driver-class-name: com.clickhouse.jdbc.ClickHouseDriver
+    username: ${CLICKHOUSE_USERNAME:default}
+    # 密码通过环境变量注入，避免明文提交仓库；本地默认值仅用于开发
+    password: ${CLICKHOUSE_PASSWORD:ClickHouse@2026}
+    hikari:
+      pool-name: ClickHouseHikariPool
+      maximum-pool-size: 16
+      minimum-idle: 4
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      connection-test-query: SELECT 1
+      auto-commit: true
+
+# 注意：mybatis-flex-spring-boot3-starter 自动装配在 Spring Boot 4 下不生效，
+# MyBatis 相关配置（mapper 路径、驼峰映射、日志实现）统一在 ClickHouseConfig 中手动维护，
+# 此处不再保留 mybatis-flex.* 配置，避免双份配置失效误导。
+
+logging:
+  level:
+    com.whh.springbootclickhouse: INFO
+    org.apache.ibatis: INFO
+    org.mybatis: INFO
+    com.clickhouse.jdbc: INFO

@@ -1,0 +1,59 @@
+# ==========================================
+# Dependencies
+# ==========================================
+node_modules
+.pnp
+.pnp.js
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# ==========================================
+# Production & Build Output
+# ==========================================
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+
+# ==========================================
+# Logs
+# ==========================================
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==========================================
+# Environment Variables & Local Configs
+# ==========================================
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.local
+
+# ==========================================
+# Testing & Code Quality Caches
+# ==========================================
+coverage
+.eslintcache
+.stylelintcache
+
+# ==========================================
+# Editor Directories and Files
+# ==========================================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
