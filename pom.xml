@@ -51,6 +51,13 @@
             <version>0.8.6</version>
         </dependency>
 
+        <!-- p6spy：JDBC 代理，输出实际执行 SQL 与耗时 -->
+        <dependency>
+            <groupId>p6spy</groupId>
+            <artifactId>p6spy</artifactId>
+            <version>3.9.1</version>
+        </dependency>
+
         <dependency>
             <groupId>com.alibaba.fastjson2</groupId>
             <artifactId>fastjson2</artifactId>
